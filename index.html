@@ -1,0 +1,1009 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#190f19">
+<title>Un Noël pour Lune🌙💖 (Grâce)❤️</title>
+
+<style>
+:root {
+  --gold: #e8c58f;
+  --cream: #fff1df;
+  --wine: #641e38;
+  --dark: #190f19;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: transparent;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+/* ARRIÈRE-PLAN PHOTO ET VIDÉO */
+
+#media-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--dark);
+  overflow: hidden;
+}
+
+.media-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 2.5s ease, transform 9s ease;
+  overflow: hidden;
+}
+
+.media-layer.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.media-layer img,
+.media-layer video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.48) saturate(.85);
+}
+
+#background-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(24,12,23,.38),
+      rgba(24,12,23,.72)
+    ),
+    radial-gradient(
+      circle at center,
+      transparent,
+      rgba(20,8,18,.48)
+    );
+}
+
+/* CONTENU AU-DESSUS DU FOND */
+
+section {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 100px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-margin-top: 15px;
+}
+
+.content {
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
+  padding: 35px 25px;
+  border: 1px solid rgba(232,197,143,.28);
+  background: rgba(24,12,23,.58);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  border-radius: 24px;
+  box-shadow: 0 15px 60px rgba(0,0,0,.2);
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+h1, h2 {
+  color: var(--gold);
+  font-weight: normal;
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 76px);
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: clamp(30px, 7vw, 48px);
+  margin-bottom: 22px;
+}
+
+p {
+  line-height: 1.9;
+  font-size: 16px;
+  color: #f8e9e4;
+}
+
+.heart {
+  color: #e89aaa;
+  font-size: 24px;
+  animation: heartbeat 1.5s infinite;
+  display: inline-block;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.3); }
+}
+
+.gold-line {
+  width: 70px;
+  height: 1px;
+  background: var(--gold);
+  margin: 25px auto;
+}
+
+.action {
+  display: inline-block;
+  margin-top: 25px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 13px 25px;
+  border-radius: 30px;
+  background: rgba(100,30,56,.4);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.action:active,
+.action:hover {
+  background: var(--gold);
+  color: #25131d;
+  transform: scale(1.04);
+}
+
+/* GALERIE PHOTOS */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: .4s;
+  border: 1px solid rgba(232,197,143,.25);
+}
+
+.gallery img:active {
+  transform: scale(.97);
+}
+
+/* GALERIE VIDÉOS */
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.video-grid video {
+  width: 100%;
+  max-height: 450px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #100b10;
+  border: 1px solid rgba(232,197,143,.3);
+}
+
+/* CADEAUX */
+
+.gifts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.gift {
+  background: rgba(100,30,56,.65);
+  border: 1px solid rgba(232,197,143,.5);
+  border-radius: 16px;
+  padding: 20px 5px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.gift:active {
+  transform: scale(.93);
+}
+
+.gift span {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 8px;
+}
+
+.gift p {
+  font-size: 12px;
+}
+
+#gift-message {
+  margin-top: 25px;
+  color: var(--gold);
+  min-height: 55px;
+  line-height: 1.8;
+}
+
+/* LETTRE */
+
+.letter {
+  text-align: left;
+  line-height: 2;
+  font-size: 17px;
+  display: none;
+  animation: appear 1s ease;
+}
+
+.letter.open {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.envelope {
+  font-size: 65px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.envelope:active {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+/* SURPRISE */
+
+#final-message {
+  display: none;
+  animation: appear 1.5s ease;
+}
+
+#final-message h2 {
+  font-size: clamp(35px, 9vw, 60px);
+}
+
+/* NEIGE */
+
+#snow {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: .8;
+  animation: fall linear forwards;
+  text-shadow: 0 0 8px white;
+}
+
+@keyframes fall {
+  to {
+    transform: translate3d(
+      var(--drift),
+      110vh,
+      0
+    ) rotate(360deg);
+    opacity: .05;
+  }
+}
+
+/* NAVIGATION FIXE EN BAS */
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: rgba(22,12,21,.94);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-top: 1px solid rgba(232,197,143,.3);
+  padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 650px;
+  margin: auto;
+}
+
+.footer-nav a {
+  text-decoration: none;
+  color: #c7b3bd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  min-width: 45px;
+  transition: .3s;
+}
+
+.footer-nav a span {
+  font-size: 19px;
+}
+
+.footer-nav a.active {
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+body {
+  padding-bottom: 75px;
+}
+
+/* AGRANDISSEMENT PHOTO */
+
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.94);
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  border-radius: 12px;
+}
+
+#lightbox button {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+@media(max-width: 450px) {
+  section {
+    padding: 75px 13px;
+  }
+
+  .content {
+    padding: 30px 17px;
+  }
+
+  .gallery img {
+    height: 175px;
+  }
+
+  .gifts {
+    gap: 7px;
+  }
+
+  .gift {
+    padding: 15px 3px;
+  }
+
+  .footer-nav a {
+    font-size: 9px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FOND ANIMÉ -->
+<div id="media-background">
+  <div class="media-layer active" id="layer1"></div>
+  <div class="media-layer" id="layer2"></div>
+</div>
+
+<div id="background-overlay"></div>
+<div id="snow"></div>
+
+<!-- ACCUEIL -->
+<section id="accueil">
+  <div class="content">
+    <div class="eyebrow">Une pensée en cette nuit de Noël</div>
+
+    <h1>Joyeux Noël<br>Lune❤️😘 <span class="heart">♥</span></h1>
+
+    <div class="gold-line"></div>
+
+    <p>
+      Il y a des personnes qui rendent les journées
+      un peu plus belles simplement par leur présence.
+      Aujourd'hui, j'aimerais que cette petite attention
+      soit entièrement pour toi.
+    </p>
+
+    <button class="action" onclick="goTo('souvenirs')">
+      Découvrir ta surprise ✨
+    </button>
+  </div>
+</section>
+
+<!-- SOUVENIRS -->
+<section id="souvenirs">
+  <div class="content">
+    <div class="eyebrow">Quelques instants précieux</div>
+    <h2>Nos souvenirs</h2>
+
+    <p>
+      Quelques images pour rendre cette petite surprise
+      encore plus spéciale.
+      Je m'ennuie jamais avec toi🥰 et t'es trop Choux💖😍🫠 
+    </p>
+
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- VIDÉOS -->
+<section id="videos">
+  <div class="content">
+    <div class="eyebrow">Des instants en mouvement</div>
+    <h2>Quelques vidéos</h2>
+
+    <p>
+      Des petits moments que j'avais envie de retrouver ici. Des moments que je n'oublierai jamais et qui j'espère ne sont que les premiers d'une magnifique série😊💖🌹.
+    </p>
+
+    <div class="video-grid" id="video-gallery"></div>
+  </div>
+</section>
+
+<!-- CADEAUX -->
+<section id="cadeaux">
+  <div class="content">
+    <div class="eyebrow">Trois petites attentions</div>
+    <h2>Des cadeaux pour toi</h2>
+
+    <p>
+      Touche chaque cadeau pour découvrir son petit message.
+    </p>
+
+    <div class="gifts">
+      <div class="gift" onclick="showGift(0)">
+        <span>🎁</span>
+        <p>Premier cadeau</p>
+      </div>
+
+      <div class="gift" onclick="showGift(1)">
+        <span>🎀</span>
+        <p>Deuxième cadeau</p>
+      </div>
+
+      <div class="gift" onclick="showGift(2)">
+        <span>💝</span>
+        <p>Troisième cadeau</p>
+      </div>
+    </div>
+
+    <div id="gift-message"></div>
+  </div>
+</section>
+
+<!-- LETTRE -->
+<section id="lettre">
+  <div class="content">
+    <div class="eyebrow">Quelques mots sincères</div>
+    <h2>Une lettre pour toi</h2>
+
+    <div class="envelope" onclick="openLetter()">💌</div>
+
+    <p style="margin:15px 0 25px">
+      Il y a quelque chose que j'aimerais te dire…
+    </p>
+
+    <button class="action" onclick="openLetter()">
+      Ouvrir ma lettre
+    </button>
+
+    <div class="letter" id="letter">
+      <br>
+      Chère Grâce,<br><br>
+
+      En cette période de Noël, je voulais prendre un
+      petit moment pour t'écrire quelque chose de sincère.<br><br>
+
+      Je ne sais pas toujours comment exprimer ce que je ressens,
+      mais je sais que tu occupes une place particulière dans mes pensées.<br><br>
+
+      Je suis amoureux de toi😓. C'est un sentiment que je voulais
+      te partager avec simplicité, sans pression et sans rien
+      attendre en retour.<br><br>
+
+      J'espère que cette journée t'apportera beaucoup de bonheur,
+      de douceur et de beaux sourires.<br>
+      Et je veux que tu sache que t'es une personne merveilleuse, alors si tu le veux bien, je te ferais un cadeau à chaque événement, fêtes et anniversaires💖❤️🌹 ainsi tu n'oubliera que t'es ma Lune🌺💐 ma lumière dans la nuit🌺🌙 <br>
+
+      Joyeux Noël, Lune🌙🥰🫶🏽. ❤️<br><br>
+
+      Avec toute ma sincérité.
+    </div>
+  </div>
+</section>
+
+<!-- SURPRISE FINALE -->
+<section id="surprise">
+  <div class="content">
+    <div class="eyebrow">Avant de terminer…</div>
+    <h2>Une dernière surprise</h2>
+
+    <p>
+      J'ai gardé une dernière petite attention pour toi.
+    </p>
+
+    <button class="action" onclick="finalSurprise()">
+      Ouvrir la surprise ❤️
+    </button>
+
+    <div id="final-message">
+      <br><br>
+
+      <h2>Joyeux Noël, Grâce !</h2>
+
+      <div class="gold-line"></div>
+
+      <p>
+        Que ton sourire ne perde jamais son éclat.
+        Prends soin de toi et profite de chaque instant.
+      </p>
+      <p>Chaque année je l'ameliorerai❤️🌺. Aujourd'hui j'aimerais te faire sourire alors profite de ce petit geste en attendant les prochains cadeaux🥰</p>
+
+      <div style="font-size:45px;margin-top:25px">Je t'aime <br>
+        ❤️ ✨ 🎄
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAVIGATION -->
+<footer>
+  <nav class="footer-nav">
+    <a href="#accueil" class="active">
+      <span>⌂</span>Accueil
+    </a>
+
+    <a href="#souvenirs">
+      <span>♡</span>Souvenirs
+    </a>
+
+    <a href="#videos">
+      <span>▷</span>Vidéos
+    </a>
+
+    <a href="#cadeaux">
+      <span>🎁</span>Cadeaux
+    </a>
+
+    <a href="#lettre">
+      <span>✉</span>Lettre
+    </a>
+
+    <a href="#surprise">
+      <span>✧</span>Surprise
+    </a>
+  </nav> 
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()">
+  <button aria-label="Fermer">×</button>
+  <img id="lightbox-image" alt="Souvenir">
+</div>
+
+<script>
+
+// ==================================
+// FICHIERS PHOTOS ET VIDÉOS
+// ==================================
+
+const photos = [
+  "media/souvenir1.jpg",
+  "media/souvenir2.jpg",
+  "media/souvenir3.jpg",
+  "media/souvenir4.jpg",
+  "media/souvenir5.jpg",
+  "media/souvenir6.jpg",
+  "media/souvenir7.jpg",
+  "media/souvenir8.jpg"
+];
+
+const videos = [
+  "media/video1.mp4",
+  "media/video2.mp4",
+  "media/video3.mp4",
+  "media/video4.mp4"
+];
+
+// ==================================
+// GALERIE PHOTOS
+// ==================================
+
+const gallery = document.getElementById("gallery");
+
+photos.forEach(src => {
+  const img = document.createElement("img");
+
+  img.src = src;
+  img.alt = "Souvenir";
+  img.loading = "lazy";
+
+  img.onclick = () => openLightbox(src);
+
+  img.onerror = () => {
+    img.style.display = "none";
+  };
+
+  gallery.appendChild(img);
+});
+
+// ==================================
+// GALERIE VIDÉOS AVEC MINIATURES
+// ==================================
+
+const videoGallery = document.getElementById("video-gallery");
+
+videos.forEach((src, index) => {
+  const video = document.createElement("video");
+
+  video.src = src;
+
+  // Affiche une photo avant la lecture.
+  video.poster = photos[index % photos.length];
+
+  video.controls = true;
+  video.preload = "metadata";
+  video.playsInline = true;
+
+  video.onerror = () => {
+    console.warn("Vidéo impossible à charger :", src);
+  };
+
+  videoGallery.appendChild(video);
+});
+
+// ==================================
+// DIAPORAMA ARRIÈRE-PLAN
+// ==================================
+
+const mediaList = [];
+
+// On mélange photos et vidéos en alternance.
+for (let i = 0; i < Math.max(photos.length, videos.length); i++) {
+  if (photos[i]) {
+    mediaList.push({
+      type: "image",
+      src: photos[i]
+    });
+  }
+
+  if (videos[i]) {
+    mediaList.push({
+      type: "video",
+      src: videos[i]
+    });
+  }
+}
+
+const layers = [
+  document.getElementById("layer1"),
+  document.getElementById("layer2")
+];
+
+let currentMedia = 0;
+let activeLayer = 0;
+let transitionTimer = null;
+let transitionRunning = false;
+
+function showNextMedia() {
+  if (transitionRunning) return;
+
+  transitionRunning = true;
+  clearTimeout(transitionTimer);
+
+  let attempts = 0;
+
+  function tryNext() {
+    if (attempts >= mediaList.length) {
+      transitionRunning = false;
+      transitionTimer = setTimeout(showNextMedia, 5000);
+      return;
+    }
+
+    const item = mediaList[currentMedia % mediaList.length];
+
+    currentMedia++;
+    attempts++;
+
+    const nextIndex = 1 - activeLayer;
+    const nextLayer = layers[nextIndex];
+    const oldLayer = layers[activeLayer];
+
+    nextLayer.classList.remove("active");
+    nextLayer.innerHTML = "";
+
+    let element;
+
+    if (item.type === "image") {
+      element = document.createElement("img");
+      element.alt = "";
+    } else {
+      element = document.createElement("video");
+
+      element.muted = true;
+      element.autoplay = true;
+      element.playsInline = true;
+      element.preload = "auto";
+      element.loop = true;
+    }
+
+    let ready = false;
+
+    function activate() {
+      if (ready) return;
+      ready = true;
+
+      oldLayer.classList.remove("active");
+
+      nextLayer.classList.add("active");
+
+      activeLayer = nextIndex;
+      transitionRunning = false;
+
+      if (item.type === "video") {
+        const playPromise = element.play();
+
+        if (playPromise) {
+          playPromise.catch(() => {
+            // Le fond reste visible même si autoplay est bloqué.
+          });
+        }
+      }
+
+      // Chaque média reste visible environ 9 secondes.
+      transitionTimer = setTimeout(showNextMedia, 9000);
+    }
+
+    element.onerror = () => {
+      nextLayer.innerHTML = "";
+      tryNext();
+    };
+
+    if (item.type === "image") {
+      element.onload = activate;
+      element.src = item.src;
+    } else {
+      element.onloadeddata = activate;
+      element.src = item.src;
+      element.load();
+    }
+
+    nextLayer.appendChild(element);
+  }
+
+  tryNext();
+}
+
+// Lancement automatique.
+showNextMedia();
+
+// ==================================
+// GESTION DES VIDÉOS EN ARRIÈRE-PLAN
+// ==================================
+
+document.addEventListener("visibilitychange", () => {
+  layers.forEach(layer => {
+    const video = layer.querySelector("video");
+
+    if (!video) return;
+
+    if (document.hidden) {
+      video.pause();
+    } else if (layer.classList.contains("active")) {
+      video.play().catch(() => {});
+    }
+  });
+});
+
+// ==================================
+// FLOCONS DE NEIGE
+// ==================================
+
+const snow = document.getElementById("snow");
+
+function createSnowflake() {
+  const flake = document.createElement("div");
+
+  flake.className = "snowflake";
+  flake.textContent = Math.random() > .5 ? "❄" : "✧";
+
+  flake.style.left = Math.random() * 100 + "vw";
+
+  flake.style.fontSize =
+    (8 + Math.random() * 15) + "px";
+
+  flake.style.animationDuration =
+    (5 + Math.random() * 8) + "s";
+
+  flake.style.setProperty(
+    "--drift",
+    (Math.random() * 120 - 60) + "px"
+  );
+
+  snow.appendChild(flake);
+
+  setTimeout(() => flake.remove(), 14000);
+}
+
+setInterval(createSnowflake, 180);
+
+// ==================================
+// NAVIGATION
+// ==================================
+
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll(".footer-nav a");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === "#" + entry.target.id
+        );
+      });
+    }
+  });
+}, {
+  threshold: 0.45
+});
+
+sections.forEach(section => observer.observe(section));
+
+// ==================================
+// CADEAUX INTERACTIFS
+// ==================================
+
+const giftMessages = [
+  "🎁 Mon premier cadeau : je te souhaite un bonheur immense, aujourd'hui et tous les jours.",
+
+  "🎀 Mon deuxième cadeau : que tu trouves toujours une raison de sourire.",
+
+  "💝 Mon troisième cadeau : une pensée sincère, rien que pour toi."
+];
+
+function showGift(index) {
+  document.getElementById("gift-message").textContent =
+    giftMessages[index];
+}
+
+// ==================================
+// LETTRE
+// ==================================
+
+function openLetter() {
+  document.getElementById("letter").classList.add("open");
+}
+
+// ==================================
+// SURPRISE FINALE
+// ==================================
+
+function finalSurprise() {
+  document.getElementById("final-message").style.display = "block";
+
+  for (let i = 0; i < 30; i++) {
+    setTimeout(createHeart, i * 100);
+  }
+}
+
+// ==================================
+// ANIMATION DE CŒURS
+// ==================================
+
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.textContent = "♥";
+
+  heart.style.position = "fixed";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.bottom = "0";
+  heart.style.color = "#f0a5ba";
+
+  heart.style.fontSize =
+    (15 + Math.random() * 25) + "px";
+
+  heart.style.zIndex = "40";
+  heart.style.pointerEvents = "none";
+  heart.style.transition =
+    "transform 4s linear, opacity 4s";
+
+  document.body.appendChild(heart);
+
+  requestAnimationFrame(() => {
+    heart.style.transform =
+      `translateY(-${window.innerHeight + 100}px) rotate(35deg)`;
+
+    heart.style.opacity = "0";
+  });
+
+  setTimeout(() => heart.remove(), 4200);
+}
+
+// ==================================
+// AGRANDISSEMENT PHOTOS
+// ==================================
+
+function openLightbox(src) {
+  document.getElementById("lightbox-image").src = src;
+
+  document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
