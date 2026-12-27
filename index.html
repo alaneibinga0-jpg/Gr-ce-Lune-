@@ -48,6 +48,13 @@ footer{text-align:center;color:#907ca9;font-size:10px;letter-spacing:1px;margin-
     <p class="sub">Quelqu'un a caché un message derrière 20 énigmes. Prends ton temps, amuse-toi et découvre ce qui se cache à la fin.</p>
     <p class="small">Indice : tu peux te tromper, recommencer et continuer à ton rythme.</p>
   </div>
+  <div class="panel songbox">
+    <label>🎵 Notre son, dès le début</label>
+    <p class="small">Tu peux écouter la chanson pendant la mission, ou avant de commencer.</p>
+    <button onclick="playOurSong()">Lancer notre son ♫</button>
+    <audio id="ourSong" controls style="width:100%;margin-top:12px"></audio>
+    <div class="feedback" id="songFeedback" aria-live="polite"></div>
+  </div>
   <button class="primary" onclick="startGame()">Commencer la mission ✨</button>
 </section>
 
@@ -89,8 +96,6 @@ footer{text-align:center;color:#907ca9;font-size:10px;letter-spacing:1px;margin-
     <input id="songTitle" type="text" placeholder="Écris le nom de votre chanson ici">
     <p class="small">Le bouton lance le fichier audio que tu auras indiqué dans le code HTML.</p>
     <button onclick="playOurSong()">Écouter notre son ♫</button>
-    <audio id="ourSong" controls class="hidden" style="width:100%;margin-top:12px"></audio>
-    <div class="feedback" id="songFeedback"></div>
   </div>
   <button class="primary" onclick="restart()">Rejouer les énigmes ↻</button>
 </section>
@@ -105,7 +110,7 @@ footer{text-align:center;color:#907ca9;font-size:10px;letter-spacing:1px;margin-
    2. Remplace "ton-son.mp3" par le nom exact de ton fichier.
    Exemple : const SONG_FILE = "Grace-dans-ma-Lune.mp3";
    ========================================================= */
-const SONG_FILE = "ton-son.mp3";
+const SONG_FILE = "WBY.mp3";
 
 const riddles = [
  {q:"Je brille dans le ciel quand la nuit arrive. Qui suis-je ?",a:["Le soleil","La lune","Un nuage"],c:1,h:"Pense au prénom de cette mission."},
@@ -171,11 +176,13 @@ function showReveal(){show("reveal");}
 function playOurSong(){
  const audio=document.getElementById("ourSong");
  const feedback=document.getElementById("songFeedback");
- const title=document.getElementById("songTitle").value.trim();
- if(!title){feedback.textContent="Écris d'abord le titre de votre chanson.";return;}
- audio.src=SONG_FILE;
- audio.classList.remove("hidden");
- audio.play().then(()=>feedback.textContent="Bonne écoute, Lune. ❤️").catch(()=>feedback.textContent="Vérifie le nom du fichier MP3 dans SONG_FILE et place-le à côté du fichier HTML.");
+ if(!audio.src || !audio.src.endsWith("/"+SONG_FILE)){
+   audio.src=SONG_FILE;
+   audio.load();
+ }
+ audio.play()
+   .then(()=>{if(feedback)feedback.textContent="Bonne écoute, Lune. ❤️";})
+   .catch(()=>{if(feedback)feedback.textContent="Impossible de lancer le son. Vérifie que "+SONG_FILE+" est bien dans le même dossier que index.html.";});
 }
 function restart(){current=0;show("intro");}
 </script>
